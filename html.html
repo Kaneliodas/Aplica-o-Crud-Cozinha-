@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sousa's Kitchen</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header>
+  <div class="logo">Sousa's <span>Kitchen</span></div>
+  <div class="header-actions">
+    <button class="btn-add" onclick="openForm()">
+      
+      Nova Receita
+    </button>
+  </div>
+</header>
+
+<div class="search-bar">
+  <div class="search-wrap">
+   
+    <input class="search-input" type="text" id="searchInput" placeholder="Buscar receitas..." oninput="renderCards()">
+  </div>
+  <select class="filter-select" id="filterCat" onchange="renderCards()">
+    <option value="">Todas as categorias</option>
+    <option value="sobremesa">Sobremesa</option>
+    <option value="prato-principal">Prato principal</option>
+    <option value="entrada">Entrada</option>
+    <option value="bebida">Bebida</option>
+    <option value="lanche">Lanche</option>
+    <option value="outro">Outro</option>
+  </select>
+</div>
+
+<main>
+  <div>
+    <h2 class="section-title">Minhas Receitas</h2>
+    <p class="section-sub">Coleção pessoal de receitas da família</p>
+    <p class="recipes-count" id="recipesCount"></p>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+</main>
+
+<!-- FORM MODAL -->
+<div class="overlay" id="formOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="formTitle">Nova Receita</h3>
+      <button class="btn-close" onclick="closeForm()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Nome da Receita *</label>
+          <input type="text" id="fName" placeholder="Ex: Pudim de leite condensado">
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <select id="fCat">
+            <option value="sobremesa">Sobremesa</option>
+            <option value="prato-principal">Prato principal</option>
+            <option value="entrada">Entrada</option>
+            <option value="bebida">Bebida</option>
+            <option value="lanche">Lanche</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tempo de preparo</label>
+          <input type="text" id="fTime" placeholder="Ex: 2h 30min">
+        </div>
+        <div class="form-group">
+          <label>Rendimento</label>
+          <input type="text" id="fServings" placeholder="Ex: 8 porções">
+        </div>
+        <div class="form-group">
+          <label>Dificuldade</label>
+          <select id="fDiff">
+            <option value="Fácil">Fácil</option>
+            <option value="Médio">Médio</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Descrição / Dica</label>
+          <textarea id="fDesc" placeholder="Uma breve descrição ou dica especial..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Ingredientes *</label>
+          <div class="ingredients-list" id="ingList"></div>
+          <button class="btn-add-ing" onclick="addIngredient()">+ Adicionar ingrediente</button>
+        </div>
+        <div class="form-group full">
+          <label>Modo de Preparo *</label>
+          <div class="steps-list" id="stepsList"></div>
+          <button class="btn-add-ing" onclick="addStep()">+ Adicionar passo</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeForm()">Cancelar</button>
+      <button class="btn-save" onclick="saveRecipe()">Salvar Receita</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="overlay" id="viewOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="viewTitle">Receita</h3>
+      <button class="btn-close" onclick="closeView()">✕</button>
+    </div>
+    <div class="modal-body" id="viewBody"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeView()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="overlay" id="deleteOverlay">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h3 class="modal-title">Excluir receita?</h3>
+      <button class="btn-close" onclick="closeDelete()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--ink-muted);font-size:0.95rem;line-height:1.6">
+        Tem certeza que deseja excluir <strong id="deleteRecipeName" style="color:var(--ink)"></strong>? Esta ação não pode ser desfeita.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeDelete()">Cancelar</button>
+      <button class="btn-save" style="background:#B00" onclick="confirmDelete()">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js" defer> </script>
+</body>
+</html>
